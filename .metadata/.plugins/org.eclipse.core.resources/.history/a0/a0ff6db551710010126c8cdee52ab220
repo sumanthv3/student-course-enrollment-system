@@ -1,0 +1,9 @@
+package com.micro.sumanth.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.micro.sumanth.entity.Enrollment;
+
+public interface Enrollmentrepo extends JpaRepository<Enrollment, Long>{
+
+}

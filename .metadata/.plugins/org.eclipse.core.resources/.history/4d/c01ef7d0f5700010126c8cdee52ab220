@@ -1,0 +1,5 @@
+package com.micro.sumanth.repository;
+
+public interface Studentrepo {
+
+}

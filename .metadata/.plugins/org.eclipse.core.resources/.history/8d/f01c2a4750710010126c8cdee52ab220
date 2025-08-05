@@ -1,0 +1,38 @@
+package com.micro.sumanth.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.micro.sumanth.client.CourseClient;
+import com.micro.sumanth.client.StudentClient;
+import com.micro.sumanth.dto.CourseDTO;
+import com.micro.sumanth.dto.EnrollmentDetailsDTO;
+import com.micro.sumanth.dto.StudentDTO;
+import com.micro.sumanth.entity.Enrollment;
+import com.micro.sumanth.repository.Enrollmentrepo;
+
+@Service	
+public class EnrollmentService {
+
+	@Autowired
+	private Enrollmentrepo enrollmentrepo;
+	
+	@Autowired
+	private StudentClient studentClient;
+	
+	@Autowired
+	private CourseClient courseClient;
+	
+	public ResponseEntity<String> enroll(Enrollment e){
+		enrollmentrepo.save(e);
+		return ResponseEntity.ok("Enrolled");
+	}
+	
+	public EnrollmentDetailsDTO getDetails(Long id) {
+		Enrollment e = enrollmentrepo.findById(id).orElseThrow();
+        StudentDTO student = studentClient.getStudentById(e.getStudentId());
+        CourseDTO course = courseClient.getCourseById(e.getCourseId());
+        return new EnrollmentDetailsDTO(student, course);
+	}
+}

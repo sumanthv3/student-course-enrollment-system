@@ -1,0 +1,28 @@
+package com.micro.sumanth.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.micro.sumanth.entity.Course;
+import com.micro.sumanth.repository.Courserepo;
+
+@Service
+public class CourseService {
+	
+	@Autowired
+	private Courserepo courserepo;
+	
+	 public Course save(Course course) {
+	        return courserepo.save(course);
+	    }
+
+	    public Course get(Long id) {
+	        return courserepo.findById(id).orElseThrow();
+	    }
+	    
+	  public List<Course> getAllCourses() {
+		  return courserepo.findAll();
+	  }
+}

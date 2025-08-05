@@ -1,0 +1,22 @@
+package com.micro.sumanth.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.micro.sumanth.entity.Student;
+import com.micro.sumanth.repository.Studentrepo;
+
+@Service
+public class StudentService {
+	
+	@Autowired
+	private Studentrepo studentrepo;
+	
+	public Student save(Student student) {
+		return studentrepo.save(student);
+	}
+	
+	public Student get(Long id) {
+		return studentrepo.findById(id).orElseThrow();
+	}
+}

@@ -1,0 +1,42 @@
+package com.micro.sumanth.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.micro.sumanth.entity.Student;
+import com.micro.sumanth.repository.Studentrepo;
+import com.micro.sumanth.service.StudentService;
+
+@RestController
+@RequestMapping("/students")
+public class StudentController {
+
+	@Autowired
+	private StudentService studentService;
+	
+	@Autowired
+	private Studentrepo studentrepo;
+	
+	@PostMapping
+	public Student save(@RequestBody Student s) {
+        return studentService.save(s);
+    }
+
+//    @GetMapping("/{id}")
+//    public Student get(@PathVariable Long id) {
+//        return studentService.get(id)
+//        		.or;
+//    }
+	
+	@GetMapping("/id")
+	public Student getStudentById(Long id) {
+	    return studentrepo.findById(id)
+	            .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+	}
+
+}

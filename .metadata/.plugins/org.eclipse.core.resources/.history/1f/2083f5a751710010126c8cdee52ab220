@@ -1,0 +1,31 @@
+package com.micro.sumanth.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.micro.sumanth.dto.EnrollmentDetailsDTO;
+import com.micro.sumanth.entity.Enrollment;
+import com.micro.sumanth.service.EnrollmentService;
+
+@RestController
+@RequestMapping("/enrollments")
+public class EnrollmentController {
+	
+	 @Autowired private EnrollmentService service;
+
+	    @PostMapping
+	    public ResponseEntity<String> enroll(@RequestBody Enrollment e) {
+	        return service.enroll(e);
+	    }
+
+	    @GetMapping("/{id}")
+	    public EnrollmentDetailsDTO getDetails(@PathVariable Long id) {
+	        return service.getDetails(id);
+	    }
+}
